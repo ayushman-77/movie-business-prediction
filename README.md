@@ -28,10 +28,10 @@ Building a reliable pre-release predictor for these markets requires solving thr
 3. **YouTube Trailer Scraping, Noise Filtering & Regional Sentiment** ([`src/scraper.py`](src/scraper.py), [`src/noise_filter.py`](src/noise_filter.py), [`src/sentiment.py`](src/sentiment.py))
    - Scrapes official trailer metadata (`yt-dlp`) and popular comments (`youtube-comment-downloader`) into local JSON caches (`data/cache/trailers/`).
    - Removes URLs, spam, duplicates, short/emoji-only replies, and regex-matched fan-war/stan-bait patterns while tracking `fan_noise_ratio`, `substance_ratio`, and aspect mentions (`story`, `bgm`, `visuals`, `acting`).
-   - Scores comments using a regional Indian cinema slang lexicon (e.g., `vera level`, `semma`, `kidu`, `pwoli`, `jhakaas`, `rod`, `cringe`, `lag`) optionally blended with multilingual XLM-RoBERTa (`cardiffnlp/twitter-xlm-roberta-base-sentiment`).
+   - Scores comments using a curated regional Indian cinema slang lexicon optionally blended with multilingual XLM-RoBERTa (`cardiffnlp/twitter-xlm-roberta-base-sentiment`).
 
 4. **Multi-Model Training, Evaluation & Persistence** ([`src/models.py`](src/models.py), [`scripts/run_pipeline.py`](scripts/run_pipeline.py))
-   - Evaluates **15 regression models** (Revenue `log1p` and Rating `vote_average`), **10 tier classifiers** (Low / Medium / High from training tertiles), and **$K$-Means clustering** (automatic silhouette-based $K$ selection) on chronological 80/20 splits.
+   - Evaluates **15 regression models** (Revenue `log1p` and Rating `vote_average`), **10 tier classifiers** (Low / Medium / High from training tertiles), and **K-Means clustering** (automatic silhouette-based K selection) on chronological 80/20 splits.
    - Persists trained model bundles to `models/*.joblib` and generates Markdown/JSON reports and charts in `reports/`.
 
 ---
@@ -39,7 +39,7 @@ Building a reliable pre-release predictor for these markets requires solving thr
 ## Results & Comparison Charts
 
 ### 1. Regression Model Comparison (Revenue & Rating)
-On the chronological revenue benchmark (`n_train = 424`, `n_test = 106`), linear and regularized models outperform high-variance non-linear kernels and `kNN` because $\log_{1p}(\text{budget})$ and causal priors scale linearly with $\log_{1p}(\text{revenue})$. **`SVR (Linear)`** achieves the lowest `RMSE (log1p)` at **`2.9440`** (`R² = 0.7051`, `MdAPE = 90.57%`), closely followed by **`Stacking`** (`2.9583`, `R² = 0.7022`) and **`Ridge`** (`3.0446`, `R² = 0.6846`). For ratings (`n_train = 1060`, `n_test = 265`), **`ElasticNet`** (`RMSE = 0.9419`) and **`Stacking`** (`RMSE = 0.9490`, `Spearman r = 0.2278`) lead, reflecting that pre-release metadata alone carries modest signal for critical reception.
+On the chronological revenue benchmark (`n_train = 424`, `n_test = 106`), linear and regularized models outperform high-variance non-linear kernels and `kNN` because `log1p(budget)` and causal priors scale linearly with `log1p(revenue)`. **`SVR (Linear)`** achieves the lowest `RMSE (log1p)` at **`2.9440`** (`R² = 0.7051`, `MdAPE = 90.57%`), closely followed by **`Stacking`** (`2.9583`, `R² = 0.7022`) and **`Ridge`** (`3.0446`, `R² = 0.6846`). For ratings (`n_train = 1060`, `n_test = 265`), **`ElasticNet`** (`RMSE = 0.9419`) and **`Stacking`** (`RMSE = 0.9490`, `Spearman r = 0.2278`) lead, reflecting that pre-release metadata alone carries modest signal for critical reception.
 
 ![Regression Model Comparison](reports/charts/regression_model_comparison.png)
 
@@ -53,7 +53,7 @@ On the `34` revenue-labeled films with cached YouTube trailers, adding unfiltere
 
 ![Social Feature Ablation](reports/charts/ablation_comparison.png)
 
-*(Additionally, $K$-means segmentation selects $K = 2$ with silhouette `0.2184`, separating low-budget independent releases with median budget `$40,515` from mainstream commercial releases with median budget `$500,000`.)*
+*(Additionally, K-means segmentation selects `K = 2` with silhouette `0.2184`, separating low-budget independent releases with median budget `$40,515` from mainstream commercial releases with median budget `$500,000`.)*
 
 ---
 
