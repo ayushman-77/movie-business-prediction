@@ -6,11 +6,11 @@ A leakage-free machine learning and pattern recognition pipeline for predicting 
 
 ## Why This Project?
 
-Most movie box-office prediction studies focus on Hollywood or mainstream Hindi (Bollywood) cinema. Non-Hindi Indian cinema—spanning major South Indian industries (Telugu, Tamil, Malayalam, Kannada), mid-sized regional markets (Marathi, Bengali, Punjabi, Gujarati), and niche industries (Odia, Assamese, Bhojpuri, Tulu, Konkani, and others)—exhibits very different budget scales, distribution footprints, and audience dynamics.
+Most movie box-office prediction studies focus on Hollywood or mainstream Hindi (Bollywood) cinema. Non-Hindi Indian cinema, spanning major South Indian industries (Telugu, Tamil, Malayalam, Kannada), mid-sized regional markets (Marathi, Bengali, Punjabi, Gujarati), and niche industries (Odia, Assamese, Bhojpuri, Tulu, Konkani, and others), exhibits very different budget scales, distribution footprints, and audience dynamics.
 
 Building a reliable pre-release predictor for these markets requires solving three core challenges:
 1. **Severe Data Sparsity:** Out of `23,952` released non-Hindi Indian films in the TMDB 930k corpus, only `2.88%` (`690` films) report box-office revenue, and median budgets vary by orders of magnitude across language tiers.
-2. **Post-Release Target Leakage:** Public datasets expose post-release metrics (`popularity`, `vote_count`, `vote_average`, `revenue`). Using them as predictors—or computing studio/language averages across the full timeline—inflates offline accuracy and breaks real pre-release forecasting.
+2. **Post-Release Target Leakage:** Public datasets expose post-release metrics (`popularity`, `vote_count`, `vote_average`, `revenue`). Using them as predictors, or computing studio/language averages across the full timeline, inflates offline accuracy and breaks real pre-release forecasting.
 3. **Noisy Social Signals:** YouTube trailer comment sections for Indian films are heavily skewed by fan-war slogans, star-worship bait, copy-paste spam, and code-mixed regional slang (Tanglish, Tenglish, Hinglish), which standard sentiment models misread.
 
 ---
