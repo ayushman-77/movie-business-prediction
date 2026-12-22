@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+env/
+
+# Testing & coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Data, caches & trained model binaries
+data/cache/
+*.csv
+*.parquet
+models/*.joblib
+
+# Report source & compiled PDF
+reports/project_report.tex
+reports/Report - Ayushman Devnath.pdf
+
+# LaTeX build artifacts
+*.aux
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
